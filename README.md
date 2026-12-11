@@ -21,7 +21,7 @@ fly apps create mastodon-example
 ### Secrets
 
 ```bash
-export MASTODON_VERSION=v5.0.0
+export MASTODON_VERSION=v5.0.1
 export SECRET_KEY_BASE=$(docker run --rm -it tootsuite/mastodon:$MASTODON_VERSION bin/rake secret)
 fly secrets set SECRET_KEY_BASE=$SECRET_KEY_BASE
 docker run --rm -e SECRET_KEY_BASE=$SECRET_KEY_BASE -it tootsuite/mastodon:$MASTODON_VERSION bin/rake mastodon:webpush:generate_vapid_key | sed 's/\r//' | fly secrets import
@@ -136,13 +136,10 @@ If your instance is getting slow or falling over, you may find [Scaling Mastodon
 
 To upgrade to a new version of Mastodon, update the Mastodon image tags in [`Dockerfile`](./Dockerfile), and then check the [release notes](https://github.com/mastodon/mastodon/blob/main/CHANGELOG.md) for upgrade instructions.
 
-Before upgrading to Mastodon 5.0, back up the database and verify that Fly.io runs PostgreSQL 14 or newer and Redis 7.2 or newer. See the [Mastodon 5.0.0 upgrade notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.0#upgrade-notes).
-
-The release command in [`fly.toml`](./fly.toml) runs pre-deployment migrations during `fly deploy`. Run the second command to apply post-deployment migrations after all Mastodon processes have restarted.
+To upgrade from Mastodon 5.0.0 to 5.0.1, back up the database and run `fly deploy`. See the [Mastodon 5.0.1 upgrade notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.1#upgrade-notes).
 
 ```bash
 fly deploy
-fly ssh console --user mastodon -C 'sh -c "cd /opt/mastodon && bin/rails db:migrate"'
 ```
 
 You should also regularly update the Postgres and Redis instances:

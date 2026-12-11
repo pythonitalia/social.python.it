@@ -1,6 +1,6 @@
-FROM tootsuite/mastodon-streaming:v5.0.0 as streaming
+FROM tootsuite/mastodon-streaming:v5.0.1 as streaming
 
-FROM tootsuite/mastodon:v5.0.0
+FROM tootsuite/mastodon:v5.0.1
 
 USER root
 
