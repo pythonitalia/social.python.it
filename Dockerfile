@@ -7,11 +7,13 @@ USER root
 RUN mkdir -p /var/cache/apt/archives/partial && \
   apt-get clean && \
   apt-get update && \
-  apt-get install -y --no-install-recommends tmux
+  apt-get install -y --no-install-recommends tmux && \
+  rm -rf /var/lib/apt/lists/*
 
 # Releases: https://github.com/caddyserver/caddy/releases/
-RUN wget "https://github.com/caddyserver/caddy/releases/download/v2.8.4/caddy_2.8.4_linux_amd64.deb" -O caddy.deb && \
-  dpkg -i caddy.deb
+RUN wget "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.deb" -O caddy.deb && \
+  dpkg -i caddy.deb && \
+  rm -f caddy.deb
 
 USER mastodon
 
