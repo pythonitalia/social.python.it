@@ -21,7 +21,7 @@ fly apps create mastodon-example
 ### Secrets
 
 ```bash
-export MASTODON_VERSION=v5.0.1
+export MASTODON_VERSION=v5.0.4
 export SECRET_KEY_BASE=$(docker run --rm -it tootsuite/mastodon:$MASTODON_VERSION bin/rake secret)
 fly secrets set SECRET_KEY_BASE=$SECRET_KEY_BASE
 docker run --rm -e SECRET_KEY_BASE=$SECRET_KEY_BASE -it tootsuite/mastodon:$MASTODON_VERSION bin/rake mastodon:webpush:generate_vapid_key | sed 's/\r//' | fly secrets import
@@ -136,7 +136,7 @@ If your instance is getting slow or falling over, you may find [Scaling Mastodon
 
 To upgrade to a new version of Mastodon, update the Mastodon image tags in [`Dockerfile`](./Dockerfile), and then check the [release notes](https://github.com/mastodon/mastodon/blob/main/CHANGELOG.md) for upgrade instructions.
 
-To upgrade from Mastodon 5.0.0 to 5.0.1, back up the database and run `fly deploy`. See the [Mastodon 5.0.1 upgrade notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.1#upgrade-notes).
+To upgrade from Mastodon 5.0.1 to 5.0.4, back up the database and run `fly deploy`. No database migrations are required (v5.0.2, v5.0.3 and v5.0.4 only need a restart for Docker installs, and dependencies are unchanged since 5.0.0). See the [Mastodon 5.0.4 upgrade notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.4#upgrade-notes).
 
 ```bash
 fly deploy
